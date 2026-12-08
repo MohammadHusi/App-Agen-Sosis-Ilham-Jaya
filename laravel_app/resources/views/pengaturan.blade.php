@@ -2,7 +2,7 @@
 <html class="scroll-smooth" lang="id">
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" name="viewport">
   <link rel="icon" type="image/png" href="{{ asset('images/tab/Ilham%20Jaya%20Frozen%20Food.png') }}">
   <title>Pengaturan Akun Pelanggan - Agen Sosis Ilham Jaya</title>
   <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -37,6 +37,35 @@
     }
 
     @media (max-width: 480px) {
+      body {
+        height: var(--app-height, 100dvh) !important;
+      }
+
+      main {
+        padding-top: 0.25rem !important;
+      }
+
+      .profile-action-footer {
+        position: sticky;
+        bottom: 0;
+        z-index: 20;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.5rem !important;
+        padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      .profile-action-footer .profile-footer-button {
+        width: 100% !important;
+        min-height: 44px !important;
+        margin: 0 !important;
+        justify-content: center !important;
+        border-radius: 0.75rem !important;
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+        white-space: nowrap;
+      }
+
       .order-card-item {
         padding: 0.75rem !important;
         border-radius: 1rem !important;
@@ -342,13 +371,15 @@
           </div>
 
           <!-- Sticky Bottom Action Footer -->
-          <div class="p-4 sm:px-7 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-3 shrink-0 rounded-b-3xl">
-            <a href="/katalog" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-200/60 text-xs font-bold transition-colors">
-              Kembali ke Katalog
+          <div class="profile-action-footer grid grid-cols-2 sm:flex p-3 sm:p-4 sm:px-7 border-t border-slate-200 bg-slate-50 items-center sm:justify-end gap-2 sm:gap-3 shrink-0 rounded-b-3xl">
+            <a href="/katalog" class="profile-footer-button px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-200/60 text-xs font-bold transition-colors flex items-center justify-center">
+              <span class="sm:hidden">Kembali</span>
+              <span class="hidden sm:inline">Kembali ke Katalog</span>
             </a>
-            <button type="submit" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold rounded-xl shadow-md shadow-indigo-600/30 transition-all flex items-center gap-1.5 cursor-pointer">
+            <button type="submit" class="profile-footer-button px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold rounded-xl shadow-md shadow-indigo-600/30 transition-all flex items-center gap-1.5 cursor-pointer">
               <span class="material-symbols-outlined text-[18px]">save</span>
-              <span>Simpan Perubahan</span>
+              <span class="sm:hidden">Simpan</span>
+              <span class="hidden sm:inline">Simpan Perubahan</span>
             </button>
           </div>
         </form>
@@ -1024,6 +1055,26 @@
       if (tabParam && ['semua', 'pesanan', 'belum_bayar', 'pengemasan', 'pengantaran', 'selesai', 'profil'].includes(tabParam)) {
         switchSettingsTab(tabParam === 'pesanan' || tabParam === 'semua' ? 'belum_bayar' : tabParam);
       }
+    });
+
+    function syncMobileViewportHeight() {
+      if (!window.visualViewport) return;
+      const viewportHeight = window.visualViewport.height;
+      document.documentElement.style.setProperty('--app-height', `${viewportHeight}px`);
+    }
+
+    syncMobileViewportHeight();
+    window.addEventListener('resize', syncMobileViewportHeight);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncMobileViewportHeight);
+      window.visualViewport.addEventListener('scroll', syncMobileViewportHeight);
+    }
+
+    document.addEventListener('focusin', (event) => {
+      if (window.innerWidth > 480 || !event.target.matches('input, textarea, select')) return;
+      setTimeout(() => {
+        event.target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 250);
     });
   </script>
 </body>
