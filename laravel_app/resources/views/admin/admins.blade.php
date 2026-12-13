@@ -82,25 +82,6 @@
       </div>
     </div>
 
-    <!-- Notifications Alert -->
-    @if(session('success'))
-      <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-start gap-2.5 shadow-xs">
-        <span class="material-symbols-outlined text-emerald-600 text-[18px] shrink-0 mt-0.5">check_circle</span>
-        <div class="font-semibold">{{ session('success') }}</div>
-      </div>
-    @endif
-
-    @if($errors->any())
-      <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5 shadow-xs">
-        <span class="material-symbols-outlined text-rose-600 text-[18px] shrink-0 mt-0.5">error</span>
-        <div class="font-medium space-y-0.5">
-          @foreach($errors->all() as $err)
-            <div>{{ $err }}</div>
-          @endforeach
-        </div>
-      </div>
-    @endif
-
     <!-- Admin Table Card -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
       <!-- Table Toolbar -->

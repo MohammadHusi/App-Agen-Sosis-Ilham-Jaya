@@ -317,22 +317,6 @@
   </div>
 </div>
 
-@if(session('success'))
-<!-- Pop-up Modal Sukses (Auto Dismiss tanpa tombol) -->
-<div id="modalSuccess" onclick="closeModalSuccess()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 cursor-pointer transition-opacity duration-300">
-  <div class="bg-white rounded-3xl max-w-xs w-full p-6 shadow-2xl text-center transform transition-all duration-300 animate-in fade-in zoom-in-95">
-    <div class="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3 border-2 border-emerald-100 shadow-xs">
-      <span class="material-symbols-outlined text-3xl">check_circle</span>
-    </div>
-    
-    <h3 class="text-base font-extrabold text-slate-900">Berhasil!</h3>
-    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-      {{ session('success') }}
-    </p>
-  </div>
-</div>
-@endif
-
 <script>
   function toggleSidebar() {
     const sidebar = document.getElementById('mainSidebar');
@@ -368,24 +352,6 @@
   function closeModalDelete() {
     document.getElementById('modalDelete').classList.add('hidden');
   }
-
-  function closeModalSuccess() {
-    const el = document.getElementById('modalSuccess');
-    if (el) {
-      el.classList.add('opacity-0');
-      setTimeout(() => el.remove(), 250);
-    }
-  }
-
-  // Auto-dismiss popup sukses setelah 2.2 detik
-  document.addEventListener('DOMContentLoaded', function() {
-    const successModal = document.getElementById('modalSuccess');
-    if (successModal) {
-      setTimeout(() => {
-        closeModalSuccess();
-      }, 2200);
-    }
-  });
 </script>
 </body>
 </html>

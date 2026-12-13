@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -14,6 +15,21 @@ class CategoryController extends Controller
      */
     public function index(Request $request)
     {
+        $allCategory = Category::firstOrCreate(
+            ['slug' => 'all'],
+            [
+                'name' => 'Semua Produk',
+                'icon' => 'apps',
+                'image_url' => null,
+                'color' => 'amber',
+                'count' => 0,
+                'sort_order' => 0,
+                'is_active' => true,
+            ]
+        );
+
+        $allCategory->update(['count' => Product::count()]);
+
         $query = Category::orderBy('sort_order', 'asc');
 
         if ($request->has('search') && !empty($request->search)) {
@@ -117,6 +133,10 @@ class CategoryController extends Controller
     public function destroy($id)
     {
         $category = Category::findOrFail($id);
+
+        if ($category->slug === 'all') {
+            return redirect()->back()->with('error', 'Kategori Semua Produk tidak dapat dihapus.');
+        }
 
         // Hapus gambar dari storage jika ada
         if ($category->image_url && str_starts_with($category->image_url, '/storage/')) {

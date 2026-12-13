@@ -76,10 +76,44 @@ Route::middleware('admin')->prefix('admin')->group(function () {
         $ordersPendingCount = \App\Models\Order::where('payment_status', 'pending')->count();
         $ordersPaidCount = \App\Models\Order::where('payment_status', 'paid')->count();
 
+        $dailyLabels = [];
+        $dailyOrders = [];
+        $dailyRevenue = [];
+        $dailyPaidOrders = [];
+        $dailyPendingOrders = [];
+
+        for ($i = 6; $i >= 0; $i--) {
+            $date = now()->subDays($i)->startOfDay();
+            $dailyLabels[] = $date->format('d M');
+            $dailyOrders[] = \App\Models\Order::whereDate('created_at', $date)->count();
+            $dailyRevenue[] = round(\App\Models\Order::whereDate('created_at', $date)
+                ->where('payment_status', 'paid')
+                ->sum('total_amount') / 1000, 1);
+            $dailyPaidOrders[] = \App\Models\Order::whereDate('created_at', $date)->where('payment_status', 'paid')->count();
+            $dailyPendingOrders[] = \App\Models\Order::whereDate('created_at', $date)->where('payment_status', 'pending')->count();
+        }
+
+        $orderStatusCounts = [
+            'pending' => $ordersPendingCount,
+            'pengemasan' => \App\Models\Order::where('payment_status', 'paid')->where(function ($q) {
+                $q->where('order_status', 'pengemasan')
+                  ->orWhere('order_status', 'menunggu_konfirmasi')
+                  ->orWhereNull('order_status');
+            })->count(),
+            'pengantaran' => \App\Models\Order::where('payment_status', 'paid')->where('order_status', 'pengantaran')->count(),
+            'selesai' => \App\Models\Order::where('payment_status', 'paid')->where('order_status', 'selesai')->count(),
+        ];
+
+        $totalAdminCount = \App\Models\User::where('role', 'admin')->count();
+        $totalBannerCount = \App\Models\HeroBanner::count();
+        $conversionRate = $totalCustomers > 0 ? round(($ordersPaidCount / $totalCustomers) * 100, 2) : 0;
+
         return view('welcome', compact(
             'products', 'categories', 'customers', 'totalCustomers', 'recentOrders',
             'totalProductsCount', 'totalOrdersCount', 'totalRevenuePaid',
-            'ordersPendingCount', 'ordersPaidCount'
+            'ordersPendingCount', 'ordersPaidCount', 'dailyLabels', 'dailyOrders',
+            'dailyRevenue', 'dailyPaidOrders', 'dailyPendingOrders', 'orderStatusCounts',
+            'totalAdminCount', 'totalBannerCount', 'conversionRate'
         ));
     })->name('admin.dashboard');
 

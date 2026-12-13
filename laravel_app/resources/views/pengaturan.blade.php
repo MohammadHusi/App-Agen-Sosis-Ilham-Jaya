@@ -129,6 +129,57 @@
       .order-card-item [class*="sm:flex-row"] {
         align-items: stretch !important;
       }
+
+      header a[aria-label="Kembali ke katalog"] {
+        max-width: 42%;
+      }
+
+      header a[aria-label="Kembali ke katalog"] h1 {
+        max-width: 92px;
+      }
+
+      header #navTabBtnPesanan {
+        position: relative !important;
+        width: auto !important;
+        min-width: 52px !important;
+        height: 42px !important;
+        padding: 0 6px 0 4px !important;
+        gap: 1px !important;
+        justify-content: center !important;
+      }
+
+      header #navTabBtnProfil {
+        width: 42px !important;
+        height: 42px !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        justify-content: center !important;
+      }
+
+      header #navTabBtnPesanan span:nth-child(2),
+      header #navTabBtnProfil span:nth-child(2) {
+        display: none !important;
+      }
+
+      header #navTabBtnPesanan span:nth-child(3) {
+        position: static !important;
+        min-width: 18px !important;
+        height: 18px !important;
+        padding: 0 4px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border: 0 !important;
+        border-radius: 9999px !important;
+        font-size: 9px !important;
+        line-height: 1 !important;
+      }
+
+      header #navTabBtnPesanan .material-symbols-outlined,
+      header #navTabBtnProfil .material-symbols-outlined {
+        display: block;
+        font-size: 22px !important;
+      }
     }
   </style>
 </head>
@@ -136,10 +187,27 @@
 
   <!-- Header Nav -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs shrink-0">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-3">
-      <!-- Kiri: Pesanan Saya -->
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand Logo & Nama Toko -->
+      <a href="/katalog" class="flex items-center gap-2 shrink-0" aria-label="Kembali ke katalog">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden bg-white flex items-center justify-center shadow-sm shadow-indigo-500/20 ring-1 ring-slate-200">
+          @if(!empty($settings['admin_logo']))
+            <img src="{{ asset('storage/' . $settings['admin_logo']) }}" alt="Logo {{ $settings['store_header_name'] ?? 'Ilham Jaya' }}" class="w-full h-full object-contain">
+          @else
+            <img src="{{ asset('images/tab/Ilham%20Jaya%20Frozen%20Food.png') }}" alt="Logo {{ $settings['store_header_name'] ?? 'Ilham Jaya' }}" class="w-full h-full object-contain">
+          @endif
+        </div>
+        <div class="block min-w-0">
+          <h1 class="text-xs sm:text-base font-bold text-slate-900 tracking-tight leading-tight truncate">{{ $settings['store_header_name'] ?? 'Ilham Jaya' }}</h1>
+          <p class="hidden sm:block text-[10px] text-slate-500 font-medium tracking-wider uppercase">{{ $settings['store_header_tagline'] ?? 'FROZEN FOOD BILLAAN' }}</p>
+        </div>
+      </a>
+
+      <div class="flex items-center justify-end gap-1 sm:gap-3">
+      <!-- Pesanan Saya -->
       <div>
-        <button type="button" onclick="switchSettingsTab('semua')" id="navTabBtnPesanan" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+        <button type="button" onclick="switchSettingsTab('semua')" id="navTabBtnPesanan" title="Pesanan Saya" aria-label="Pesanan Saya"
+          class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-100">
           <span class="material-symbols-outlined text-[17px]">local_shipping</span>
           <span>Pesanan Saya</span>
           @if(isset($orders) && $orders->count() > 0)
@@ -150,11 +218,13 @@
 
       <!-- Kanan: Akun Saya -->
       <div>
-        <button type="button" onclick="switchSettingsTab('profil')" id="navTabBtnProfil" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-indigo-50 text-indigo-700 shadow-xs">
+        <button type="button" onclick="switchSettingsTab('profil')" id="navTabBtnProfil" title="Akun Saya" aria-label="Akun Saya"
+          class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-indigo-50 text-indigo-700 shadow-xs">
           <span class="material-symbols-outlined text-[17px]">manage_accounts</span>
           <span>Akun Saya</span>
         </button>
       </div>
+    </div>
     </div>
   </header>
 

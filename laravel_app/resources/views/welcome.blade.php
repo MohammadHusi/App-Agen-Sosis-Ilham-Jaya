@@ -211,13 +211,9 @@
   <div class="relative overflow-hidden rounded-2xl p-5 bg-gradient-to-br from-[#6366f1] via-[#4f46e5] to-[#4338ca] text-white shadow-sm flex flex-col justify-between">
     <div class="flex items-start justify-between">
       <div>
-        <span class="text-[11px] font-semibold text-indigo-100 uppercase tracking-wider block">Total Revenue</span>
+        <span class="text-[11px] font-semibold text-indigo-100 uppercase tracking-wider block">Pendapatan Dibayar</span>
         <div class="mt-2 text-2xl font-black text-white font-mono">
-          @if(($totalRevenuePaid ?? 0) > 0)
-            Rp {{ number_format($totalRevenuePaid, 0, ',', '.') }}
-          @else
-            $284,520
-          @endif
+          Rp {{ number_format($totalRevenuePaid ?? 0, 0, ',', '.') }}
         </div>
       </div>
       <div class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-white">
@@ -234,9 +230,9 @@
   <div class="relative overflow-hidden rounded-2xl p-5 bg-gradient-to-br from-[#10b981] via-[#059669] to-[#047857] text-white shadow-sm flex flex-col justify-between">
     <div class="flex items-start justify-between">
       <div>
-        <span class="text-[11px] font-semibold text-emerald-100 uppercase tracking-wider block">Active Users</span>
+        <span class="text-[11px] font-semibold text-emerald-100 uppercase tracking-wider block">Pelanggan</span>
         <div class="mt-2 text-2xl font-black text-white font-mono">
-          {{ number_format(($totalCustomers ?? 0) > 0 ? $totalCustomers * 120 + 842 : 12842, 0, ',', '.') }}
+          {{ number_format($totalCustomers ?? 0, 0, ',', '.') }}
         </div>
       </div>
       <div class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-white">
@@ -253,9 +249,9 @@
   <div class="relative overflow-hidden rounded-2xl p-5 bg-gradient-to-br from-[#06b6d4] via-[#0891b2] to-[#0e7490] text-white shadow-sm flex flex-col justify-between">
     <div class="flex items-start justify-between">
       <div>
-        <span class="text-[11px] font-semibold text-cyan-100 uppercase tracking-wider block">Total Orders</span>
+        <span class="text-[11px] font-semibold text-cyan-100 uppercase tracking-wider block">Total Pesanan</span>
         <div class="mt-2 text-2xl font-black text-white font-mono">
-          {{ number_format(($totalOrdersCount ?? 0) > 0 ? $totalOrdersCount * 50 + 456 : 3456, 0, ',', '.') }}
+          {{ number_format($totalOrdersCount ?? 0, 0, ',', '.') }}
         </div>
       </div>
       <div class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-white">
@@ -272,9 +268,9 @@
   <div class="relative overflow-hidden rounded-2xl p-5 bg-gradient-to-br from-[#f97316] via-[#ea580c] to-[#c2410c] text-white shadow-sm flex flex-col justify-between">
     <div class="flex items-start justify-between">
       <div>
-        <span class="text-[11px] font-semibold text-orange-100 uppercase tracking-wider block">Conversion Rate</span>
+        <span class="text-[11px] font-semibold text-orange-100 uppercase tracking-wider block">Produk Aktif</span>
         <div class="mt-2 text-2xl font-black text-white font-mono">
-          4.28%
+          {{ number_format($totalProductsCount ?? 0, 0, ',', '.') }}
         </div>
       </div>
       <div class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-white">
@@ -292,104 +288,49 @@
 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-5">
   <!-- 1. Analytics -->
   <a href="/admin/pesanan" class="bg-white rounded-2xl border border-slate-200/90 p-3.5 text-center hover:shadow-md hover:border-indigo-300 transition-all group">
-    <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-      <span class="material-symbols-outlined text-[18px]">bar_chart</span>
-    </div>
-    <h4 class="text-xs font-bold text-slate-800">Analytics</h4>
-    <p class="text-[10px] text-slate-400 mt-0.5">Traffic &amp; engagement</p>
+    <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[18px]">receipt_long</span></div>
+    <h4 class="text-xs font-bold text-slate-800">Pesanan</h4><p class="text-[10px] text-slate-400 mt-0.5">Transaksi &amp; pembayaran</p>
   </a>
 
   <!-- 2. CRM -->
   <a href="/admin/pelanggan" class="bg-white rounded-2xl border border-slate-200/90 p-3.5 text-center hover:shadow-md hover:border-emerald-300 transition-all group">
-    <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-      <span class="material-symbols-outlined text-[18px]">contacts</span>
-    </div>
-    <h4 class="text-xs font-bold text-slate-800">CRM</h4>
-    <p class="text-[10px] text-slate-400 mt-0.5">Leads &amp; deals</p>
+    <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[18px]">group</span></div>
+    <h4 class="text-xs font-bold text-slate-800">Pelanggan</h4><p class="text-[10px] text-slate-400 mt-0.5">Akun pembeli</p>
   </a>
 
   <!-- 3. E-commerce -->
   <a href="/admin/produk" class="bg-white rounded-2xl border border-slate-200/90 p-3.5 text-center hover:shadow-md hover:border-orange-300 transition-all group">
-    <div class="w-8 h-8 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-      <span class="material-symbols-outlined text-[18px]">storefront</span>
-    </div>
-    <h4 class="text-xs font-bold text-slate-800">E-commerce</h4>
-    <p class="text-[10px] text-slate-400 mt-0.5">Sales &amp; orders</p>
+    <div class="w-8 h-8 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[18px]">inventory_2</span></div>
+    <h4 class="text-xs font-bold text-slate-800">Produk</h4><p class="text-[10px] text-slate-400 mt-0.5">Kelola produk</p>
   </a>
 
   <!-- 4. LMS -->
   <a href="/admin/kategori" class="bg-white rounded-2xl border border-slate-200/90 p-3.5 text-center hover:shadow-md hover:border-purple-300 transition-all group">
-    <div class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-      <span class="material-symbols-outlined text-[18px]">school</span>
-    </div>
-    <h4 class="text-xs font-bold text-slate-800">LMS</h4>
-    <p class="text-[10px] text-slate-400 mt-0.5">Courses &amp; students</p>
+    <div class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[18px]">category</span></div>
+    <h4 class="text-xs font-bold text-slate-800">Kategori</h4><p class="text-[10px] text-slate-400 mt-0.5">Kelola kategori</p>
   </a>
 
   <!-- 5. Management -->
-  <a href="/admin/pengaturan" class="bg-white rounded-2xl border border-slate-200/90 p-3.5 text-center hover:shadow-md hover:border-cyan-300 transition-all group">
-    <div class="w-8 h-8 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-      <span class="material-symbols-outlined text-[18px]">account_balance</span>
-    </div>
-    <h4 class="text-xs font-bold text-slate-800">Management</h4>
-    <p class="text-[10px] text-slate-400 mt-0.5">Projects &amp; tasks</p>
+  <a href="/admin/banners" class="bg-white rounded-2xl border border-slate-200/90 p-3.5 text-center hover:shadow-md hover:border-cyan-300 transition-all group">
+    <div class="w-8 h-8 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[18px]">view_carousel</span></div>
+    <h4 class="text-xs font-bold text-slate-800">Banner</h4><p class="text-[10px] text-slate-400 mt-0.5">Promo &amp; slider</p>
   </a>
 
   <!-- 6. Support Desk -->
-  <a href="/admin/pesanan?status=pending" class="bg-white rounded-2xl border border-slate-200/90 p-3.5 text-center hover:shadow-md hover:border-rose-300 transition-all group">
-    <div class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-      <span class="material-symbols-outlined text-[18px]">support_agent</span>
-    </div>
-    <h4 class="text-xs font-bold text-slate-800">Support Desk</h4>
-    <p class="text-[10px] text-slate-400 mt-0.5">Tickets &amp; resolution</p>
+  <a href="/admin/pengaturan" class="bg-white rounded-2xl border border-slate-200/90 p-3.5 text-center hover:shadow-md hover:border-rose-300 transition-all group">
+    <div class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[18px]">settings</span></div>
+    <h4 class="text-xs font-bold text-slate-800">Pengaturan</h4><p class="text-[10px] text-slate-400 mt-0.5">Toko &amp; pembayaran</p>
   </a>
 </div>
 
-<!-- Baris 3: Dual Charts (Revenue & Orders + Site Traffic) -->
+<!-- Baris 4: Status Pesanan -->
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
-  <!-- Chart Kiri: Revenue & Orders (Kurva Halus) (Span 7) -->
-  <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between">
-    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-      <div class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-indigo-600 text-[20px]">show_chart</span>
-        <h3 class="text-xs font-extrabold text-slate-900">Revenue &amp; Orders</h3>
-      </div>
-      <a href="/admin/pesanan" class="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5">
-        <span>View details</span>
-        <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
-      </a>
-    </div>
-    <div class="mt-3 relative h-64">
-      <canvas id="revenueOrdersChart"></canvas>
-    </div>
-  </div>
-
-  <!-- Chart Kanan: Site Traffic (Bar Chart Mingguan) (Span 5) -->
-  <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between">
-    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-      <div class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-purple-600 text-[20px]">bar_chart</span>
-        <h3 class="text-xs font-extrabold text-slate-900">Site Traffic</h3>
-      </div>
-      <a href="/admin/pesanan" class="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5">
-        <span>Details</span>
-        <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
-      </a>
-    </div>
-    <div class="mt-3 relative h-64">
-      <canvas id="siteTrafficChart"></canvas>
-    </div>
-  </div>
-</div>
-
-<!-- Baris 4: Sales Pipeline & Support Tickets Wave -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
-  <!-- Kiri: Sales Pipeline Horizontal Funnel (Span 6) -->
-  <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between">
+  <!-- Status Pesanan (Full Width) -->
+  <div class="lg:col-span-12 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between">
     <div class="flex items-center justify-between pb-3 border-b border-slate-100">
       <div class="flex items-center gap-2">
         <span class="material-symbols-outlined text-emerald-600 text-[20px]">filter_alt</span>
-        <h3 class="text-xs font-extrabold text-slate-900">Sales Pipeline</h3>
+        <h3 class="text-xs font-extrabold text-slate-900">Status Pesanan</h3>
       </div>
       <a href="/admin/pesanan" class="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5">
         <span>View CRM</span>
@@ -398,121 +339,36 @@
     </div>
 
     <!-- Funnel Bars Identik Gambar Referensi -->
+    @php
+      $maxStatusCount = max(1, $orderStatusCounts['pending'], $orderStatusCounts['pengemasan'], $orderStatusCounts['pengantaran'], $orderStatusCounts['selesai']);
+    @endphp
     <div class="py-4 space-y-3.5">
+      @foreach([
+        ['Menunggu Pembayaran', 'pending', 'amber'],
+        ['Pengemasan', 'pengemasan', 'emerald'],
+        ['Pengantaran', 'pengantaran', 'cyan'],
+        ['Selesai', 'selesai', 'indigo'],
+      ] as $status)
       <div>
         <div class="flex items-center justify-between text-xs mb-1">
-          <span class="font-semibold text-slate-600">Lead</span>
-          <span class="font-bold text-slate-900 font-mono">48 Deals</span>
+          <span class="font-semibold text-slate-600">{{ $status[0] }}</span>
+          <span class="font-bold text-slate-900 font-mono">{{ $orderStatusCounts[$status[1]] }} Pesanan</span>
         </div>
         <div class="w-full bg-slate-100 h-6 rounded-lg overflow-hidden">
-          <div class="bg-emerald-500 h-full rounded-lg transition-all duration-500" style="width: 90%;"></div>
+          <div class="bg-{{ $status[2] }}-500 h-full rounded-lg transition-all duration-500" style="width: {{ round(($orderStatusCounts[$status[1]] / $maxStatusCount) * 100) }}%;"></div>
         </div>
       </div>
-
-      <div>
-        <div class="flex items-center justify-between text-xs mb-1">
-          <span class="font-semibold text-slate-600">Qualified</span>
-          <span class="font-bold text-slate-900 font-mono">32 Deals</span>
-        </div>
-        <div class="w-full bg-slate-100 h-6 rounded-lg overflow-hidden">
-          <div class="bg-emerald-500 h-full rounded-lg transition-all duration-500" style="width: 65%;"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="flex items-center justify-between text-xs mb-1">
-          <span class="font-semibold text-slate-600">Proposal</span>
-          <span class="font-bold text-slate-900 font-mono">18 Deals</span>
-        </div>
-        <div class="w-full bg-slate-100 h-6 rounded-lg overflow-hidden">
-          <div class="bg-emerald-500 h-full rounded-lg transition-all duration-500" style="width: 40%;"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="flex items-center justify-between text-xs mb-1">
-          <span class="font-semibold text-slate-600">Negotiation</span>
-          <span class="font-bold text-slate-900 font-mono">12 Deals</span>
-        </div>
-        <div class="w-full bg-slate-100 h-6 rounded-lg overflow-hidden">
-          <div class="bg-emerald-500 h-full rounded-lg transition-all duration-500" style="width: 28%;"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="flex items-center justify-between text-xs mb-1">
-          <span class="font-semibold text-slate-600">Won</span>
-          <span class="font-bold text-slate-900 font-mono">8 Deals</span>
-        </div>
-        <div class="w-full bg-slate-100 h-6 rounded-lg overflow-hidden">
-          <div class="bg-emerald-500 h-full rounded-lg transition-all duration-500" style="width: 18%;"></div>
-        </div>
-      </div>
+      @endforeach
     </div>
 
     <!-- Metrik Bottom Pipeline (Identik Gambar) -->
-    <div class="grid grid-cols-5 border-t border-slate-100 pt-3 text-center divide-x divide-slate-100">
-      <div>
-        <div class="text-sm font-extrabold text-slate-900">48</div>
-        <div class="text-[10px] text-slate-400 mt-0.5">$142K</div>
-      </div>
-      <div>
-        <div class="text-sm font-extrabold text-slate-900">32</div>
-        <div class="text-[10px] text-slate-400 mt-0.5">$96K</div>
-      </div>
-      <div>
-        <div class="text-sm font-extrabold text-slate-900">18</div>
-        <div class="text-[10px] text-slate-400 mt-0.5">$52K</div>
-      </div>
-      <div>
-        <div class="text-sm font-extrabold text-slate-900">12</div>
-        <div class="text-[10px] text-slate-400 mt-0.5">$35K</div>
-      </div>
-      <div>
-        <div class="text-sm font-extrabold text-slate-900">8</div>
-        <div class="text-[10px] text-slate-400 mt-0.5">$21K</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Kanan: Support Tickets Dual Wave Curve (Span 6) -->
-  <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between">
-    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-      <div class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-rose-600 text-[20px]">headset_mic</span>
-        <h3 class="text-xs font-extrabold text-slate-900">Support Tickets</h3>
-      </div>
-      <a href="/admin/pesanan" class="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5">
-        <span>View all</span>
-        <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
-      </a>
-    </div>
-
-    <div class="mt-2 relative h-56">
-      <canvas id="supportTicketsChart"></canvas>
-    </div>
-
-    <!-- Metrik Bottom Tickets (Identik Gambar) -->
     <div class="grid grid-cols-4 border-t border-slate-100 pt-3 text-center divide-x divide-slate-100">
-      <div>
-        <div class="text-sm font-extrabold text-rose-600">45</div>
-        <div class="text-[10px] text-slate-400 mt-0.5">Open</div>
-      </div>
-      <div>
-        <div class="text-sm font-extrabold text-amber-600">12</div>
-        <div class="text-[10px] text-slate-400 mt-0.5">In Progress</div>
-      </div>
-      <div>
-        <div class="text-sm font-extrabold text-emerald-600">23</div>
-        <div class="text-[10px] text-slate-400 mt-0.5">Resolved Today</div>
-      </div>
-      <div>
-        <div class="text-sm font-extrabold text-slate-800">2h 14m</div>
-        <div class="text-[10px] text-slate-400 mt-0.5">Avg Response</div>
-      </div>
+      <div><div class="text-sm font-extrabold text-amber-600">{{ $orderStatusCounts['pending'] }}</div><div class="text-[10px] text-slate-400 mt-0.5">Menunggu</div></div>
+      <div><div class="text-sm font-extrabold text-emerald-600">{{ $orderStatusCounts['pengemasan'] }}</div><div class="text-[10px] text-slate-400 mt-0.5">Pengemasan</div></div>
+      <div><div class="text-sm font-extrabold text-cyan-600">{{ $orderStatusCounts['pengantaran'] }}</div><div class="text-[10px] text-slate-400 mt-0.5">Pengantaran</div></div>
+      <div><div class="text-sm font-extrabold text-indigo-600">{{ $orderStatusCounts['selesai'] }}</div><div class="text-[10px] text-slate-400 mt-0.5">Selesai</div></div>
     </div>
   </div>
-</div>
 </div>
 </div>
 @include('admin.footer')
@@ -585,10 +441,10 @@
       new Chart(ctxRevenue, {
         type: 'line',
         data: {
-          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+          labels: @json($dailyLabels),
           datasets: [{
-            label: 'Revenue',
-            data: [18, 24, 28, 25, 33, 31, 38, 45],
+            label: 'Pendapatan',
+            data: @json($dailyRevenue),
             borderColor: '#6366f1',
             backgroundColor: 'rgba(99, 102, 241, 0.08)',
             borderWidth: 2.5,
@@ -614,7 +470,7 @@
               cornerRadius: 10,
               callbacks: {
                 label: function(context) {
-                  return ' Revenue: $' + context.parsed.y + 'k';
+                  return ' Pendapatan: Rp ' + (context.parsed.y * 1000).toLocaleString('id-ID');
                 }
               }
             }
@@ -629,7 +485,7 @@
               ticks: {
                 font: { family: 'Plus Jakarta Sans', size: 10 },
                 color: '#94a3b8',
-                callback: function(val) { return '$' + val + 'k'; },
+                callback: function(val) { return 'Rp ' + val + 'k'; },
                 stepSize: 15
               },
               min: 0,
@@ -646,10 +502,10 @@
       new Chart(ctxTraffic, {
         type: 'bar',
         data: {
-          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          labels: @json($dailyLabels),
           datasets: [{
-            label: 'Visitors',
-            data: [3200, 4100, 3800, 5200, 4600, 3100, 2800],
+            label: 'Pesanan',
+            data: @json($dailyOrders),
             backgroundColor: '#8b5cf6',
             borderRadius: 6,
             borderSkipped: false,
@@ -669,7 +525,7 @@
               cornerRadius: 10,
               callbacks: {
                 label: function(context) {
-                  return ' ' + context.parsed.y.toLocaleString() + ' Visits';
+                  return ' ' + context.parsed.y.toLocaleString('id-ID') + ' pesanan';
                 }
               }
             }
@@ -690,71 +546,7 @@
               max: 6000
             }
           }
-        }
-      });
-    }
-
-    // 3. Support Tickets (Dual Wave Red & Green Curves)
-    const ctxSupport = document.getElementById('supportTicketsChart');
-    if (ctxSupport) {
-      new Chart(ctxSupport, {
-        type: 'line',
-        data: {
-          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-          datasets: [
-            {
-              label: 'Received',
-              data: [12, 18, 8, 22, 14, 6, 4],
-              borderColor: '#f43f5e',
-              borderWidth: 2,
-              fill: false,
-              tension: 0.45,
-              pointRadius: 0,
-              pointHoverRadius: 5
-            },
-            {
-              label: 'Resolved',
-              data: [8, 15, 14, 18, 16, 8, 6],
-              borderColor: '#10b981',
-              borderWidth: 2,
-              fill: false,
-              tension: 0.45,
-              pointRadius: 0,
-              pointHoverRadius: 5
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#0f172a',
-              titleFont: { family: 'Plus Jakarta Sans', size: 11, weight: 'bold' },
-              bodyFont: { family: 'Plus Jakarta Sans', size: 11 },
-              padding: 10,
-              cornerRadius: 10
-            }
-          },
-          scales: {
-            x: {
-              grid: { display: false },
-              ticks: { font: { family: 'Plus Jakarta Sans', size: 10 }, color: '#94a3b8' }
-            },
-            y: {
-              grid: { color: '#f1f5f9', borderDash: [4, 4] },
-              ticks: {
-                font: { family: 'Plus Jakarta Sans', size: 10 },
-                color: '#94a3b8',
-                stepSize: 6
-              },
-              min: 0,
-              max: 24
-            }
-          }
-        }
-      });
+        });
     }
   }
 </script>
