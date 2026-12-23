@@ -15,12 +15,12 @@ COPY docker/php/apache.conf /etc/apache2/sites-available/000-default.conf
 
 WORKDIR /var/www/html
 
-# Salin composer files dulu agar layer dependency bisa di-cache
-COPY composer.json composer.lock ./
+# Salin composer files dari laravel_app dulu agar layer dependency bisa di-cache
+COPY laravel_app/composer.json laravel_app/composer.lock ./
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
 
-# Salin seluruh kode aplikasi Laravel
-COPY . .
+# Salin seluruh kode aplikasi Laravel dari folder laravel_app
+COPY laravel_app/ .
 
 # Jalankan autoload & set permission folder Laravel
 RUN composer dump-autoload --optimize \
@@ -30,10 +30,3 @@ RUN composer dump-autoload --optimize \
 COPY docker/php/init.sh /usr/local/bin/init.sh
 RUN chmod +x /usr/local/bin/init.sh
 ENTRYPOINT ["/usr/local/bin/init.sh"]
-
-# Salin composer files dulu dari folder laravel_app
-COPY laravel_app/composer.json laravel_app/composer.lock ./
-RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
-
-# Salin seluruh kode aplikasi Laravel dari folder laravel_app
-COPY laravel_app/ .
