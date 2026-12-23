@@ -30,3 +30,10 @@ RUN composer dump-autoload --optimize \
 COPY docker/php/init.sh /usr/local/bin/init.sh
 RUN chmod +x /usr/local/bin/init.sh
 ENTRYPOINT ["/usr/local/bin/init.sh"]
+
+# Salin composer files dulu dari folder laravel_app
+COPY laravel_app/composer.json laravel_app/composer.lock ./
+RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
+
+# Salin seluruh kode aplikasi Laravel dari folder laravel_app
+COPY laravel_app/ .
